@@ -1,6 +1,20 @@
-import { getAuth, createUserWithEmailAndPassword } from "./firebaseConfig.js";
+import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged } from "./firebaseConfig.js";
 
 const auth = getAuth();
+
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    
+    const uid = user.uid;
+    console.log("user logged in")
+    console.log(user)
+    window.location.replace("dashboard.html")  /// dashboard page
+} else {
+      console.log("user not logged in");
+  }
+});
+
 
 let validateForm = ()=>{
 
