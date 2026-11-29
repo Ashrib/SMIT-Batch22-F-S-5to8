@@ -36,7 +36,7 @@ let registerUser = async () => {
             return
         }
 
-        await createUserWithEmailAndPassword(auth, "abc@xyz.com", "123456")
+        await createUserWithEmailAndPassword(auth, "citora9296@dcodesign.com", "123456")
             .then((userCredential) => {
                 const user = userCredential.user;
                 console.log("user successfully created => ", user);
