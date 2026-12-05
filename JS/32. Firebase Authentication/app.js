@@ -19,11 +19,11 @@ onAuthStateChanged(auth, (user) => {
 
 let signinUser = async () => {
     try {
-        await signInWithEmailAndPassword(auth, "abc@xyz.com", "123456")
+        await signInWithEmailAndPassword(auth, "user13@abc.com", "123456")
             .then((userCredential) => {
                 // Signed in 
                 const user = userCredential.user;
-                console.log("login successfully => ", user)
+                console.log("login successfully => ", user);
             });
 
     } catch (error) {

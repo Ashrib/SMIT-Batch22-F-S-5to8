@@ -1,11 +1,16 @@
-import { deleteUser, getAuth, onAuthStateChanged, sendPasswordResetEmail, signOut } from "./firebaseConfig.js";
+import { collection, db, deleteUser, getAuth, getDocs, onAuthStateChanged, sendPasswordResetEmail, signOut } from "./firebaseConfig.js";
 
 const auth = getAuth();
+
+let allUsers = [];
+let currentUserProfile = null;
+let current_uid = null;
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
 
     const uid = user.uid;
+    current_uid = uid
     console.log("user logged in")
     console.log(user);
 
@@ -18,6 +23,38 @@ onAuthStateChanged(auth, (user) => {
     window.location.replace("index.html")  /// login page
   }
 });
+
+
+//// get user's profile
+let getAllUsersData = async()=>{
+  try {
+    const user =  auth.currentUser;
+
+    let usersDataArray = await getDocs(collection(db, "users"));
+
+    usersDataArray.forEach((doc) => {
+      if(doc.data().user_id == current_uid) {
+        currentUserProfile = doc.data()
+      }
+      else{
+        allUsers.push(doc.data())
+      }
+
+    });
+
+    console.log("other users => ", allUsers)
+    console.log("my profile => ", currentUserProfile)
+    
+  } catch (error) {
+   console.error(error)
+  }
+}
+
+getAllUsersData()
+
+
+
+
 
 ///// logout user
 let logoutUser = async () => {
@@ -37,10 +74,10 @@ let deleteAccount = async () => {
     const user = auth.currentUser;
     await deleteUser(user).then(() => {
       // User deleted.
-      console.log("user account deleted!")
+      console.log("user account deleted!");
     })
   } catch (error) {
-    console.error(error)
+    console.error(error);
   }
 }
 
