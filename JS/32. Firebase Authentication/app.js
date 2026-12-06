@@ -55,3 +55,4 @@ let googleSignIn = async () => {
 
 document.querySelector("#siginUser-btn").addEventListener("click", () => signinUser())
 document.querySelector("#siginGoogle-btn").addEventListener("click", () => googleSignIn())
+

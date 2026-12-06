@@ -104,3 +104,8 @@ document.querySelector("#logout-btn").addEventListener("click", () => { logoutUs
 document.querySelector("#deleteAcc-btn").addEventListener("click", () => { deleteAccount() })
 
 
+
+
+
+
+
